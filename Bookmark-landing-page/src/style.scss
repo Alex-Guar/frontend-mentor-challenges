@@ -1,7 +1,12 @@
+$step-3: clamp(1.2212rem, 0.9319rem + 1.2343vw, 2.0428rem);
 @use 'reset';
+@use 'navigationMovile' with (
+ $font-size: $step-3,
+);
 
 $breakpoint-tablet: 768px;
 @import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
 /* @import "tailwindcss";*/
 @mixin square {
     content: "";
@@ -68,6 +73,7 @@ body {
   background-color: var(--color-3);
   font-family: "Rubik", sans-serif;
   font-size: var(--step-0);
+  position: relative;
 }
 
 .l-header {
@@ -297,6 +303,7 @@ tr {
 
 
 .download {
+  margin-block-start: var(--space-m);
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);

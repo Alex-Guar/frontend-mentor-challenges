@@ -1,6 +1,9 @@
 import './style.scss'
 import * as carousel from './carousel.js';
 import * as questions from './questions.js';
+import * as cardExtension from './extension.js';
+import * as componentPhoneNavigation from './navigationMovile.js';
+
 const formELement = document.querySelector("form");
 const emailFied = document.getElementById("field-email");
 const emailInput = document.getElementById("email");
@@ -12,6 +15,8 @@ const emailRegExp = /^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d-]+(?:\.[a-z\d-]+)*$/i;
 
 carousel.componentCarousel();
 questions.componentQuestions();
+cardExtension.componenteExtension();
+ componentPhoneNavigation.navigatationCell();
 
 // Check if the email is valid
 const isValidEmail = () => {
