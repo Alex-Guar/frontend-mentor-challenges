@@ -163,10 +163,6 @@ function componentQuestions() {
 
     question.addEventListener("toggle", () => {
 
-
-
-
-
     });
   });
 }

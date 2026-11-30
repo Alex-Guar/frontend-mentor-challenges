@@ -1,0 +1,37 @@
+$breakpoint-tablet: 48em;
+$breakpoint-pc: 64em;
+
+// ==========================================
+// 2. Colors
+// ==========================================
+$color-1: hsl(231, 69%, 60%);
+$color-2: hsl(0, 94%, 66%);
+$color-3: hsl(0, 0%, 97%);
+$color-4: hsl(229, 31%, 21%);
+
+// ==========================================
+// 3. Fluid Spacing Scale (Utopia)
+// ==========================================
+$space-2xs: clamp(0.375rem, 0.309rem + 0.2817vw, 0.5625rem); // Added for .subscription-message-error
+$space-xs:  clamp(0.5625rem, 0.4525rem + 0.4695vw, 0.875rem);  // 9px -> 14px
+$space-s:   clamp(0.75rem, 0.618rem + 0.5634vw, 1.125rem);     // 12px -> 18px
+$space-m:   clamp(1.125rem, 0.9269rem + 0.8451vw, 1.6875rem);  // 18px -> 27px
+$space-l:   clamp(1.5rem, 1.2359rem + 1.1268vw, 2.25rem);      // 24px -> 36px
+$space-xl:  clamp(2.3125rem, 1.9384rem + 1.5962vw, 3.375rem);  // 37px -> 54px
+$space-2xl: clamp(3.0625rem, 2.5563rem + 2.1596vw, 4.5rem);    // 49px -> 72px
+
+// ==========================================
+// 4. Fluid Typography Scale (Utopia)
+// ==========================================
+$step--2: clamp(0.557rem, 0.487rem + 0.2987vw, 0.7558rem);    // 8.9123px -> 12.0935px
+$step--1: clamp(0.6517rem, 0.5565rem + 0.4063vw, 0.9221rem);  // 10.4274px -> 14.7541px
+$step-0:  clamp(0.7625rem, 0.6349rem + 0.5446vw, 1.125rem);   // 12.2px -> 18px
+$step-1:  clamp(0.8921rem, 0.723rem + 0.7217vw, 1.3725rem);   // 14.274px -> 21.96px
+$step-2:  clamp(1.0438rem, 0.8217rem + 0.9475vw, 1.6745rem);  // 16.7006px -> 26.7912px
+$step-3:  clamp(1.2212rem, 0.9319rem + 1.2343vw, 2.0428rem);  // 19.5397px -> 32.6853px
+$step-4:  clamp(1.4288rem, 1.0544rem + 1.5976vw, 2.4923rem);  // 22.8614px -> 39.876px
+$step-5:  clamp(1.6717rem, 1.1898rem + 2.0564vw, 3.0405rem);  // 26.7479px -> 48.6487px
+$step-6:  clamp(1.9559rem, 1.3385rem + 2.6344vw, 3.7095rem);  // 31.295px -> 59.3515px
+$step-7:  clamp(2.2884rem, 1.5007rem + 3.3609vw, 4.5255rem);  // 36.6152px -> 72.4088px
+$step-8:  clamp(2.6775rem, 1.6762rem + 4.2722vw, 5.5212rem);  // 42.8397px -> 88.3387px
+$step-9:  clamp(3.1327rem, 1.8639rem + 5.4132vw, 6.7358rem);  // 50.1225px -> 107.7733px

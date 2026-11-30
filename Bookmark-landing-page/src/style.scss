@@ -1,8 +1,7 @@
-$step-3: clamp(1.2212rem, 0.9319rem + 1.2343vw, 2.0428rem);
+@use 'tokens' as *;
 @use 'reset';
-@use 'navigationMovile' with (
- $font-size: $step-3,
-);
+@use 'navigationMovile' ;
+
 
 $breakpoint-tablet: 768px;
 @import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
@@ -19,53 +18,34 @@ $breakpoint-tablet: 768px;
     top: 26%;
     left: 31%;
   }
+
 :root {
 /* @link https://utopia.fyi/type/calculator?c=375,12.2,1.17,1440,18,1.22,9,2,&s=0.75|0.5|0.25,1.5|2|3|4|6,s-l&g=s,l,xl,12 */
+  --space-2xs: #{$space-2xs};
+  --space-xs:  #{$space-xs};
+  --space-s:   #{$space-s};
+  --space-m:   #{$space-m};
+  --space-l:   #{$space-l};
+  --space-xl:  #{$space-xl};
+  --space-2xl: #{$space-2xl};
 
-  /* Space xs: 9px → 14px */
-  --space-xs: clamp(0.5625rem, 0.4525rem + 0.4695vw, 0.875rem);
-   /* Space s: 12px → 18px */
-  --space-s: clamp(0.75rem, 0.618rem + 0.5634vw, 1.125rem);
-  /* Space m: 18px → 27px */
-  --space-m: clamp(1.125rem, 0.9269rem + 0.8451vw, 1.6875rem);
-  /* Space l: 24px → 36px */
-  --space-l: clamp(1.5rem, 1.2359rem + 1.1268vw, 2.25rem);
-  /* Space xl: 37px → 54px */
-  --space-xl: clamp(2.3125rem, 1.9384rem + 1.5962vw, 3.375rem);
- /* Space 2xl: 49px → 72px */
-  --space-2xl: clamp(3.0625rem, 2.5563rem + 2.1596vw, 4.5rem);
+  --step--2: #{$step--2};
+  --step--1: #{$step--1};
+  --step-0:  #{$step-0};
+  --step-1:  #{$step-1};
+  --step-2:  #{$step-2};
+  --step-3:  #{$step-3};
+  --step-4:  #{$step-4};
+  --step-5:  #{$step-5};
+  --step-6:  #{$step-6};
+  --step-7:  #{$step-7};
+  --step-8:  #{$step-8};
+  --step-9:  #{$step-9};
 
-
-/* Step -2: 8.9123px → 12.0935px */
-  --step--2: clamp(0.557rem, 0.487rem + 0.2987vw, 0.7558rem);
-  /* Step -1: 10.4274px → 14.7541px */
-  --step--1: clamp(0.6517rem, 0.5565rem + 0.4063vw, 0.9221rem);
-  /* Step 0: 12.2px → 18px */
-  --step-0: clamp(0.7625rem, 0.6349rem + 0.5446vw, 1.125rem);
-  /* Step 1: 14.274px → 21.96px */
-  --step-1: clamp(0.8921rem, 0.723rem + 0.7217vw, 1.3725rem);
-  /* Step 2: 16.7006px → 26.7912px */
-  --step-2: clamp(1.0438rem, 0.8217rem + 0.9475vw, 1.6745rem);
-  /* Step 3: 19.5397px → 32.6853px */
-  --step-3: clamp(1.2212rem, 0.9319rem + 1.2343vw, 2.0428rem);
-  /* Step 4: 22.8614px → 39.876px */
-  --step-4: clamp(1.4288rem, 1.0544rem + 1.5976vw, 2.4923rem);
-  /* Step 5: 26.7479px → 48.6487px */
-  --step-5: clamp(1.6717rem, 1.1898rem + 2.0564vw, 3.0405rem);
-  /* Step 6: 31.295px → 59.3515px */
-  --step-6: clamp(1.9559rem, 1.3385rem + 2.6344vw, 3.7095rem);
-  /* Step 7: 36.6152px → 72.4088px */
-  --step-7: clamp(2.2884rem, 1.5007rem + 3.3609vw, 4.5255rem);
-  /* Step 8: 42.8397px → 88.3387px */
-  --step-8: clamp(2.6775rem, 1.6762rem + 4.2722vw, 5.5212rem);
-  /* Step 9: 50.1225px → 107.7733px */
-  --step-9: clamp(3.1327rem, 1.8639rem + 5.4132vw, 6.7358rem);
-
-
-  --color-1: hsl(231, 69%, 60%);
-  --color-2: hsl(0, 94%, 66%);
-  --color-3: hsl(0, 0%, 97%);
-  --color-4: hsl(229, 31%, 21%);
+  --color-1: #{$color-1};
+  --color-2: #{$color-2};
+  --color-3: #{$color-3};
+  --color-4: #{$color-4};
 }
 
 body {
@@ -79,6 +59,11 @@ body {
 .l-header {
   padding-block: var(--space-xl);
   padding-inline: var(--space-l);
+
+  .navigation-items.header {
+    display: flex;
+    gap: var(--space-l);
+  }
 }
 
 .header {

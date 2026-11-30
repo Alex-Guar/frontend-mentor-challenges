@@ -16,7 +16,6 @@ const emailRegExp = /^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d-]+(?:\.[a-z\d-]+)*$/i;
 carousel.componentCarousel();
 questions.componentQuestions();
 cardExtension.componenteExtension();
- componentPhoneNavigation.navigatationCell();
 
 // Check if the email is valid
 const isValidEmail = () => {
@@ -59,3 +58,4 @@ function handleSubmitForm(event) {
 emailInput.addEventListener("input", handleInput);
 formELement.addEventListener("submit",handleSubmitForm);
 
+componentPhoneNavigation.navigatationCell();

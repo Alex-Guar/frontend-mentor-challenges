@@ -1,23 +1,7 @@
+@use 'tokens' as *;
+$color-background: hsla(229, 31%, 21% , 0.9);
 
 $font-size: inherit !default;
-:root {
-/* @link https://utopia.fyi/type/calculator?c=375,12.2,1.17,1440,18,1.22,9,2,&s=0.75|0.5|0.25,1.5|2|3|4|6,s-l&g=s,l,xl,12 */
-
-  /* Space xs: 9px → 14px */
-  --space-xs: clamp(0.5625rem, 0.4525rem + 0.4695vw, 0.875rem);
-   /* Space s: 12px → 18px */
-  --space-s: clamp(0.75rem, 0.618rem + 0.5634vw, 1.125rem);
-  /* Space m: 18px → 27px */
-  --space-m: clamp(1.125rem, 0.9269rem + 0.8451vw, 1.6875rem);
-  /* Space l: 24px → 36px */
-  --space-l: clamp(1.5rem, 1.2359rem + 1.1268vw, 2.25rem);
-  /* Space xl: 37px → 54px */
-  --space-xl: clamp(2.3125rem, 1.9384rem + 1.5962vw, 3.375rem);
- /* Space 2xl: 49px → 72px */
-  --space-2xl: clamp(3.0625rem, 2.5563rem + 2.1596vw, 4.5rem);
-
-
-}
 
 .l-navigation {
     &.phone {
@@ -25,9 +9,17 @@ $font-size: inherit !default;
       width: 100%;
       height: 100%;
       top: 0;
+
+      backdrop-filter: blur(1px);
+      background-color: $color-background;
+
       color: white;
-      background-color: black;
+      font-size: $step-3;
+      padding-inline: $space-l;
+
   }
+
+
 
 }
 
@@ -35,17 +27,11 @@ $font-size: inherit !default;
 
   &-header.phone {
     display: flex;
-align-items: center;
+    align-items: center;
     justify-content: space-between;
+    padding-block: $space-xl;
   }
 
-  &-logo.phone {
-    width: 148px;
-    height: 25px;
-    background-color: white;
-    mask: url("./assets/images/logo-bookmark.svg");
-  mask-composite: intersect;
-    }
 
   &-line.phone {
     width: 100%;
@@ -57,11 +43,27 @@ align-items: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-m);
+    gap: $space-m;
   }
 
   &-item.phone {
+    width: 100%;
     font-size:$font-size;
+    padding-block: $space-xs;
+    text-align: center;
+    &:hover {
+      outline: 0.11em white solid;
+    border: {
+      radius: 0.3em;
+    };
+  }
+}
+
+  &-item-selected.phone {
+      outline: 0.11em white solid;
+    border: {
+      radius: 0.3em;
+    };
   }
 
   &-social-media.phone {
@@ -74,6 +76,7 @@ align-items: center;
   &-content.phone {
     display: flex;
     flex-direction: column;
-    gap: 50vh;
+    gap: 40vh;
   }
+
 }

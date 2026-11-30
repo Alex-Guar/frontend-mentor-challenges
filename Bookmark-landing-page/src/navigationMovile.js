@@ -1,40 +1,96 @@
-const  navigatation = document.querySelector(".l-navigation.phone");
+const navigation = document.querySelector(".l-navigation.phone");
+const closeButton = document.querySelector(".navigation-close.phone");
+const navigationPhoneOpenbutton = document.querySelector(".header-hamburger-logo")
+const navigationItems = Array.from(document.getElementsByClassName("navigation-item phone"));
+
+const navigationHeader = document.querySelector(".navigation.header");
+
+const animationSpeed = 0.5;
+
+const responsiveDesignLapton = window.matchMedia('(min-width: 64em)');
+
+
+const handledQueryResponsive = e => {
+  if (e.matches) {
+    return true;
+  } else {
+    return false;
+  }
+};
+
+let isLapton = handledQueryResponsive(responsiveDesignLapton);
+
+function machtMediaWidht() {
+  if (isLapton) {
+    navigationPhoneOpenbutton.hidden = true;
+    navigationHeader.hidden = false;
+  } else {
+    navigationPhoneOpenbutton.hidden = false;
+    navigationHeader.hidden = true;
+  }
+}
+const updataSettingResponsive = () => {
+  isLapton = handledQueryResponsive(responsiveDesignLapton);
+  machtMediaWidht();
+}
+
+responsiveDesignLapton.addEventListener("change", updataSettingResponsive);
+
+machtMediaWidht();
+
+
+
+
+
+function handleClose() {
+  navigation.animate(
+    [
+      { transform: "translate3d(0, 0%, 0)", opacity: 1 },
+      { transform: "translate3d(0, 10%, 15%)", opacity: 0 },
+    ],
+    {
+      duration: 1000 * animationSpeed,
+      fill: "forwards"
+    },
+  ).finished.then(() => { navigation.hidden = true; });
+}
+
+function handleOpen() {
+  navigation.hidden = false
+  navigation.animate(
+    [
+      { transform: "translate3d(0, 5%, 15%)", opacity: 0 },
+      { transform: "translate3d(0, 0%, 0)", opacity: 1 },
+    ],
+    {
+      duration: 1000 * animationSpeed,
+      fill: "forwards"
+    },
+  );
+}
 
 
 function navigatationCell() {
-  navigatation.innerHTML = `
-  <nav class="navigation phone">
 
-    <div class="navigation-header phone">
-      <img class="navigation-logo phone"
-        src="/frontend-mentor-challenges/Bookmark-landing-page/src/assets/images/logo-bookmark_2.svg">
-      <img class="navigation-close phone" 
-        src="/frontend-mentor-challenges/Bookmark-landing-page/src/assets/images/icon-close.svg">
-    </div>
-    <div class="navigation-content phone">
-      <ul class="navigation-items phone">
 
-        <hr class="navigation-line phone"/>
-        <li class="navigation-item phone"><a href="#features">FEATURES</a></li>
+  navigationItems.forEach((item) => {
+    item.addEventListener("click", (event) => {
+      event.preventDefault();
+      const classNames = item.classList;
+      navigationItems.forEach((item) => {
+        const classNames = item.classList;
+        classNames.remove("navigation-item-selected");
+      });
+      classNames.add("navigation-item-selected");
+      handleClose();
+    });
+  });
 
-        <hr class="navigation-line phone"/>
-        <li class="navigation-item phone"><a href="#">PRICING</a></li>
 
-        <hr class="navigation-line phone"/>
-        <li class="navigation-item phone"><a href="#contact">CONTACT</a></li>
+  navigationPhoneOpenbutton.addEventListener("click", handleOpen);
+  closeButton.addEventListener("click", handleClose);
 
-        <hr class="navigation-line phone"/>
-        <li class="navigation-item phone"><a href="#login"></a>LOGIN</li>
-      </ul>
 
-      <div class="navigation-social-media phone" id="contact">
-        <img class="navigation-social-media-logo phone" src="./src/assets/images/icon-facebook.svg" alt="facebook">
-        <img class="navigation-social-media-logo phone" src="./src/assets/images/icon-twitter.svg" alt="twitter">
-      </div>
-    </div>
-  </nav>
-`
-    
 }
 
 
