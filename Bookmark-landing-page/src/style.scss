@@ -282,7 +282,12 @@ body {
 
   &-item {
   display: block;
-  &:hover {
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--color-4);
+  padding: var(--space-m);
+
+  &-isSelected {
     background: {
       image: linear-gradient(var(--color-2),var(--color-2));
       position: bottom center;
@@ -290,10 +295,17 @@ body {
       size: 95% 4px;
     };
   }
-  font-size: 14.5px;
-  font-weight: 400;
-  color: var(--color-4);
-  padding: 12px;
+
+    @media (min-width: $breakpoint-pc) {
+      padding-block: var(--space-m);
+      padding-inline: var(--space-xl);
+
+    &-isSelected {
+    background: {
+      size: 100% 4px;
+    };
+  }
+    }
 }
 
   &-list-description {
@@ -345,6 +357,11 @@ tr {
     align-items: center;
     flex: 0 0 100%;
     scroll-snap-align: center;
+
+    @media (min-width: $breakpoint-pc) {
+      flex-direction: row;
+
+  }
   }
 
   &-canva {
@@ -366,6 +383,20 @@ tr {
     top: 26%;
     left: -20%;
     }
+
+  }
+
+  &-information {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-s);
+
+    @media (min-width: $breakpoint-pc) {
+      flex: 0 0 36%;
+      align-items: flex-start;
+
+  }
   }
 
   &-title {
@@ -377,6 +408,13 @@ tr {
   &-description {
     text-align: center;
     color: grey;
+    max-inline-size: 32ch;
+
+    @media (min-width: $breakpoint-pc) {
+    max-inline-size: 32ch;
+    text-align: left;
+    max-inline-size: 38ch;
+  }
   }
 
 }

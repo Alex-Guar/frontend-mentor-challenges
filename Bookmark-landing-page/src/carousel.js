@@ -1,10 +1,12 @@
 const carousel = document.getElementById("descriptions-carousel");
 const carouselItems = Array.from(document.getElementsByClassName("feature-card"));
-const handledItem = Array.from(document.getElementsByClassName("feature-link"));
-
+const tagsLinks = Array.from(document.getElementsByClassName("feature-link"));
+const tagsItems = Array.from(document.getElementsByClassName("features-item"));
 
 const ReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+let IDAnimationScroll;
+let IDAnimationOpacity;
 
 const handledQueryMotion = e => {
   if (e.matches) {
@@ -19,7 +21,22 @@ let isActivatedReduceMotion = handledQueryMotion(ReducedMotion);
 const updataSettingUserAnimation = () => {
   isActivatedReduceMotion = handledQueryMotion(ReducedMotion);
 }
+
+
+
 ReducedMotion.addEventListener("change", updataSettingUserAnimation);
+
+
+function selectTagItem(itemTag) {
+  tagsItems.forEach((item) => {
+    const tag = item.dataset.tag
+    if (itemTag !== tag) {
+      item.classList.remove("features-item-isSelected");
+    } else {
+      item.classList.add("features-item-isSelected");
+    }
+  });
+}
 
 function getIDTag(e) {
   const hrefAttribute = e.target.href
@@ -40,9 +57,6 @@ function showCrouselItem(idFinded) {
       item.style.opacity = 1;
     }
   })
-
-  return;
-
 }
 
 /**
@@ -65,8 +79,6 @@ function lerp(minValue, maxValue, t) {
   return position
 }
 
-let IDAnimationScroll;
-let IDAnimationOpacity;
 
 /**
   * activate fadeIN effect on an element
@@ -77,7 +89,6 @@ let IDAnimationOpacity;
   * @param {Element} element - the element that receive the effet.
   *
   */
-
 function fadeIn(timestamp, starTimestamp, duration, element, updateCallback) {
   const progress = Math.min((timestamp - starTimestamp) / (duration * 1000), 1); // animation-timing-function: linear
   if (progress < 1) {
@@ -122,10 +133,11 @@ function updateIDAnimationScrool(assignment) {
 }
 
 function handledClick() {
-  handledItem.forEach((link) => {
+  tagsLinks.forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
       const elementID = getIDTag(e);
+      selectTagItem(elementID);
       showCrouselItem(elementID);
       const selectedElement = document.getElementById(elementID);
       window.cancelAnimationFrame(IDAnimationScroll);
@@ -134,6 +146,7 @@ function handledClick() {
       const elementPosition = carousel.getBoundingClientRect().top;
       const endPosition = startPosition + elementPosition;
       const startTimestamp = document.timeline.currentTime;
+
       if (isActivatedReduceMotion) {
         window.scroll(0, endPosition);
         selectedElement.style.opacity = 1;
@@ -150,6 +163,7 @@ function handledClick() {
 }
 
 function componentCarousel() {
+  selectTagItem("feature1");
   showCrouselItem("feature1");
   handledClick();
 
