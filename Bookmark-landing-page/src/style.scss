@@ -61,6 +61,10 @@ body {
   padding-block: var(--space-xl);
   padding-inline: var(--space-l);
 
+  @media (min-width: $breakpoint-pc) {
+    padding-inline: calc(2 * var(--space-2xl));
+  }
+
   .navigation-items.header {
     display: flex;
     gap: var(--space-l);
@@ -156,7 +160,10 @@ body {
   @media (min-width: $breakpoint-pc) {
     flex: 0 0 50%;
     align-items: flex-start;
-    padding: var(--space-2xl);
+    padding-block: var(--space-2xl);
+    padding-inline-end: var(--space-2xl);
+    padding-inline-start:  calc(2 * var(--space-2xl));
+
   }
   &-title {
     text-align: center;
@@ -448,7 +455,7 @@ tr {
   }
 
   &-description {
-    max-inline-size: min(75vw,40ch);
+    max-inline-size: min(75vw,50ch);
     color: gray;
     text-align: center;
   }
@@ -466,17 +473,56 @@ tr {
     flex-direction: row;
     padding-inline: var(--space-m);
   }
+
+  @media (min-width: $breakpoint-pc) {
+
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 0.5fr;
+    justify-content: center;
+    align-items: center;
+    justify-items: center;
+    gap: 0;
+
+  }
 }
 
 .extension {
   display: flex;
   align-items: center;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: var(--space-l);
   width: clamp(15.1875rem, 14.3512rem + 3.5681vw, 17.5625rem);
   background-color: var(--color-3);
   box-shadow: -4px 8px 19px 4px #80808021;;
   border-radius: 10px;
+
+  &-chrome {
+
+  @media (min-width: $breakpoint-pc) {
+    grid-column-start: 1;
+  }
+  }
+
+  &-firefox {
+
+  @media (min-width: $breakpoint-pc) {
+    position: absolute;
+    grid-column-start: 1;
+    top: var(--space-l);
+    }
+  }
+
+  &-opera {
+
+  @media (min-width: $breakpoint-pc) {
+    position: absolute;
+    grid-column-start: 3;
+    grid-row-start: 1;
+    top: calc(var(--space-l) + var(--space-l));
+  }
+  }
 
   &-header {
     display: flex;
@@ -516,7 +562,13 @@ tr {
   gap: var(--space-l);
   margin-block: var(--space-2xl);
 
-  &-list { width: 90%;
+  &-list { 
+    width: 90%;
+
+  @media (min-width: $breakpoint-pc) {
+
+    width: 44%;
+  }
   }
 
   &-header {
@@ -536,6 +588,9 @@ tr {
   &-description {
     text-align: center;
     color: gray;
+  @media (min-width: $breakpoint-pc) {
+    max-inline-size: 44ch;
+  }
   }
 
 }
@@ -600,6 +655,11 @@ tr {
   padding-block: var(--space-2xl);
   padding-inline: var(--space-m);
 
+  @media (min-width: $breakpoint-pc) {
+    align-items: center;
+  }
+
+
   &-header {
     text-align: center;
     color: white;
@@ -608,6 +668,10 @@ tr {
   &-title {
     font-size: var(--step-3);
     font-weight: 400;
+
+  @media (min-width: $breakpoint-pc) {
+    max-inline-size: 23ch;
+  }
   }
 
   &-description {
@@ -615,11 +679,26 @@ tr {
     text-transform: uppercase;
   }
 
+  &-interactive {
+    display: flex;
+    gap: var(--space-m);
+    flex-direction: column;
+  @media (min-width: $breakpoint-pc) {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center
+  }
+  }
+
   &-field-email {
     position: relative;
     display: flex;
     flex-direction: column;
     border-radius: 0.18rem;
+
+  @media (min-width: $breakpoint-pc) {
+    flex: 0 0 26%;
+  }
   }
 
   &-input-email {
@@ -694,11 +773,20 @@ tr {
   color: white;
   padding-block-start: var(--space-l);
 
+  @media (min-width: $breakpoint-pc) {
+    display: flex;
+    justify-content: space-around;
+  }
+
   .navigation {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--space-l);
+
+  @media (min-width: $breakpoint-pc) {
+    flex-direction: row;
+  }
 
     &-items {
     display: flex;
@@ -706,6 +794,11 @@ tr {
     align-items: center;
     gap: var(--space-l);
     font-weight: 300;
+
+
+  @media (min-width: $breakpoint-pc) {
+    flex-direction: row;
+  }
   }
 
     

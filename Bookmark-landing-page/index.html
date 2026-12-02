@@ -146,8 +146,8 @@
           Please do let us know if you’ve got a favourite you’d like us to prioritize.
         </p>
       </header>
-      <div class="extensions">
-        <article class="extension">
+      <div class="extensions ">
+        <article class="extension extension-chrome">
           <header class="extension-header">
             <img class="extension-illustration" src="./src/assets/images/logo-chrome.svg" alt="google chrome">
             <h3 class="extension-title">Add to Chrome</h3>
@@ -156,7 +156,7 @@
           <img class="extension-dots" src="./src/assets/images/bg-dots.svg" alt="horizontal dots" />
           <a class="extension-link">Add & Install Extension</a>
         </article>
-        <article class="extension">
+        <article class="extension extension-firefox">
           <header class="extension-header">
             <img class="extension-illustration" src="./src/assets/images/logo-firefox.svg" alt="google Firefox">
             <h3 class="extension-title">Add to Firefox</h3>
@@ -165,7 +165,7 @@
           <img class="extension-dots" src="./src/assets/images/bg-dots.svg" alt="horizontal dots" />
           <a class="extension-link">Add & Install Extension</a>
         </article>
-        <article class="extension">
+        <article class="extension extension-opera">
           <header class="extension-header">
             <img class="extension-illustration" src="./src/assets/images/logo-opera.svg" alt="google Opera">
             <h3 class="extension-title">Add to Opera</h3>
@@ -255,15 +255,20 @@
         <p class="subscription-description">35,000+ already joined</p>
         <h2 class="subscription-title">Stay up-to-date with what we’re doing</h2>
       </header>
-      <div class="subscription-field-email" id="field-email">
-        <div class="subscription-input-email">
-          <input class="subscription-email" type="email" name="email" id="email" placeholder="Enter your email address"
-            required />
-          <image class="subscription-email-error-icon" id="email-error-icon" src="./src/assets/images/icon-error.svg" />
+
+      <div class="subscription-interactive">
+        <div class="subscription-field-email" id="field-email">
+          <div class="subscription-input-email">
+            <input class="subscription-email" type="email" name="email" id="email"
+              placeholder="Enter your email address" required />
+            <image class="subscription-email-error-icon" id="email-error-icon"
+              src="./src/assets/images/icon-error.svg" />
+          </div>
+          <span class="subscription-message-error" id="email-error-message">Whoops, make sure it's an email</span>
         </div>
-        <span class="subscription-message-error" id="email-error-message">Whoops, make sure it's an email</span>
+        <input class="subscription-send" type="submit" value="Contact Us" />
       </div>
-      <input class="subscription-send" type="submit" value="Contact Us" />
+
     </form>
   </main>
 
