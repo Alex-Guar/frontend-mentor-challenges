@@ -24,6 +24,7 @@ function machtMediaWidht() {
   if (isLapton) {
     navigationPhoneOpenbutton.hidden = true;
     navigationHeader.hidden = false;
+    navigation.hidden = true;
   } else {
     navigationPhoneOpenbutton.hidden = false;
     navigationHeader.hidden = true;
