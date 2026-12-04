@@ -22,8 +22,10 @@ ReducedMotion.addEventListener("change", updataSettingUserAnimation);
 
 
 function componenteExtension() {
-  cardExtension.forEach((card) => {
 
+  if (!isActivatedReduceMotion) {
+
+  cardExtension.forEach((card) => {
     const subject = new ViewTimeline({
       subject: card,
       axis: "block",
@@ -43,6 +45,7 @@ function componenteExtension() {
     );
   });
 
+}
 }
 
 export { componenteExtension }

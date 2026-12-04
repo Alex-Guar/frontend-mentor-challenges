@@ -104,6 +104,9 @@ function componentQuestions() {
         if (isActivatedReduceMotion) {
           questionIcon.style.backgroundColor = "hsl(231, 69%, 60%)";
           questionIcon.style.transform = "rotate(0deg)";
+
+          question.open = false;
+
         } else {
 
           questionIcon.animate([
@@ -134,7 +137,6 @@ function componentQuestions() {
           questionIcon.style.backgroundColor = "#FA5959";
           questionIcon.style.transform = "rotate(180deg)";
         } else {
-
           questionIcon.animate([
             { transform: "rotate(0)", },
             { transform: "rotate(180deg)", backgroundColor: "#FA5959" },
@@ -143,8 +145,6 @@ function componentQuestions() {
               duration: 1000 * 0.5,
               fill: "forwards"
             })
-
-
           window.cancelAnimationFrame(animationOpenAnswerID)
           const startTimestamp = document.timeline.currentTime;
           const endPosition = computedStyleAnswer.height;

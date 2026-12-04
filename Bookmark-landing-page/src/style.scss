@@ -148,6 +148,7 @@ body {
 
   @media (min-width: $breakpoint-pc) {
     flex: 0 0 50%;
+    justify-content: flex-start;
   }
 
   }
@@ -169,7 +170,6 @@ body {
   align-items: center;
 
   @media (min-width: $breakpoint-pc) {
-    flex: 0 0 50%;
     align-items: flex-start;
     padding-block: var(--space-2xl);
     padding-inline-end: var(--space-2xl);
@@ -288,6 +288,7 @@ body {
     }
   } 
 
+
   &-table {
     width: 100%;
 
@@ -357,15 +358,20 @@ tr {
 }
 
 .feature {
+
     @media (min-width: $breakpoint-pc) {
     max-inline-size: 45ch;
+
+  &-link {
+    cursor: pointer;
+    &:hover {
+      color: var(--color-2);
+    }
+  }
   }
 
-  &-canva {
-    position: relative;
 
 
-  }
 
   &-background {
     z-index: -1;
@@ -385,21 +391,25 @@ tr {
     @media (min-width: $breakpoint-pc) {
       flex-direction: row;
       justify-content: space-between;
+      gap: var(--space-2xl);
   }
   }
 
   &-canva {
+
+    position: relative;
     display: flex;
     width: 100%;
     justify-content: center;
     position: relative;
     overflow-x: hidden;
     padding: var(--space-l);
-    justify-content: flex-end;
+    justify-content: center;
 
 
   @media (min-width: $breakpoint-pc) {
     flex: 0 0 50%;
+    justify-content: flex-end;
     }
 
     &::before{
@@ -504,7 +514,7 @@ tr {
   gap: var(--space-xl);
 
   @media (min-width: $breakpoint-tablet) {
-    flex-direction: row;
+    flex-direction: column;
     padding-inline: var(--space-m);
   }
 
@@ -585,6 +595,17 @@ tr {
     padding-block: var(--space-s);
     padding-inline: var(--space-l);
     margin-block-end: var(--space-l);
+    cursor: pointer;
+    &:hover {
+      background-color: white;
+      color: var(--color-1);
+      outline: {
+        width: 0.17rem;
+        color: var(--color-1);
+        style: solid;
+      }
+
+    }
   }
 }
 
@@ -653,7 +674,9 @@ tr {
     align-items: center;
     justify-content: space-between;
     gap: var(--space-m);
-  padding-block: var(--space-m);
+    padding-block: var(--space-m);
+    cursor: pointer;
+
   }
 
   &-icon {
@@ -666,6 +689,12 @@ tr {
   &-title {
     font-size: var(--step-1);
     color: var(--color-4);
+
+    @media (min-width: $breakpoint-pc) {
+      &:hover {
+        color: var(--color-2);
+      }
+    }
   }
 
   &-answ {
@@ -799,7 +828,13 @@ tr {
     padding-block: var(--space-s);
     padding-inline: var(--space-xs);
     color: white;
+
+  @media (min-width: $breakpoint-pc) {
+  height: min-content;
+}
   }
+
+
 }
 
 .l-foot {
@@ -810,6 +845,7 @@ tr {
   @media (min-width: $breakpoint-pc) {
     display: flex;
     justify-content: space-around;
+    padding-block-start: 0;
   }
 
   .navigation {
