@@ -9,13 +9,23 @@
 @mixin square {
     content: "";
     background-color: var(--color-1);
-    border-bottom-left-radius: 87px;
+    border-bottom-left-radius: 107px;
     width: 99%;
     height: 73%;
     position: absolute;
     z-index: -1;
     top: 26%;
-    left: 31%;
+    left: 15%;
+
+
+  @media (min-width: $breakpoint-tablet) {
+    left: 35%;
+  }
+
+  @media (min-width: $breakpoint-pc) {
+    left: 33%;
+  }
+
   }
 
 :root {
@@ -27,6 +37,7 @@
   --space-l:   #{$space-l};
   --space-xl:  #{$space-xl};
   --space-2xl: #{$space-2xl};
+  --space-3xl: #{$space-3xl};
 
   --step--2: #{$step--2};
   --step--1: #{$step--1};
@@ -243,7 +254,7 @@ body {
     flex-direction: column;
     align-items: center;
     gap: var(--space-xl);
-
+    margin-block-start: var(--space-3xl);
   &-header {
     display: flex;
     flex-direction: column;
@@ -322,6 +333,10 @@ body {
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     scrollbar-width: none;
+
+    @media (min-width: $breakpoint-pc) {
+      width: 100%;
+    }
   }
 
 }
@@ -348,6 +363,8 @@ tr {
 
   &-canva {
     position: relative;
+
+
   }
 
   &-background {
@@ -367,7 +384,7 @@ tr {
 
     @media (min-width: $breakpoint-pc) {
       flex-direction: row;
-
+      justify-content: space-between;
   }
   }
 
@@ -378,6 +395,12 @@ tr {
     position: relative;
     overflow-x: hidden;
     padding: var(--space-l);
+    justify-content: flex-end;
+
+
+  @media (min-width: $breakpoint-pc) {
+    flex: 0 0 50%;
+    }
 
     &::before{
     position: absolute;
@@ -388,10 +411,20 @@ tr {
     height: 72%;
     z-index: -1;
     top: 26%;
-    left: -20%;
+    left: -4%;
+
+  @media (min-width: $breakpoint-tablet) {
+    left: -25%;
+
+  }
+
+  @media (min-width: $breakpoint-pc) {
+    left: -12%;
     }
 
   }
+}
+
 
   &-information {
     display: flex;
@@ -400,7 +433,7 @@ tr {
     gap: var(--space-s);
 
     @media (min-width: $breakpoint-pc) {
-      flex: 0 0 36%;
+      flex: 0 0 50%; /*36 before */
       align-items: flex-start;
 
   }
@@ -436,10 +469,11 @@ tr {
 
 
 .download {
-  margin-block-start: var(--space-m);
+  margin-block-start: var(--space-3xl);
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
+  align-items: center;
 
   &-header {
     display: flex;
@@ -479,11 +513,11 @@ tr {
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 1fr 0.5fr;
+    grid-template-rows: 1fr 0.1fr;
     justify-content: center;
     align-items: center;
     justify-items: center;
-    gap: 0;
+    gap: var(--space-xl);
 
   }
 }
@@ -560,7 +594,7 @@ tr {
   flex-direction: column;
   align-items: center;
   gap: var(--space-l);
-  margin-block: var(--space-2xl);
+  margin-block: var(--space-3xl);
 
   &-list { 
     width: 90%;
