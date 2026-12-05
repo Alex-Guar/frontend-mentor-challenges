@@ -1,16 +1,16 @@
 const navigation = document.querySelector(".l-navigation.phone");
 const closeButton = document.querySelector(".navigation-close.phone");
-const navigationPhoneOpenbutton = document.querySelector(".header-hamburger-logo")
+const navigationPhoneOpenButton = document.querySelector(".header-hamburger-logo");
 const navigationItems = Array.from(document.getElementsByClassName("navigation-item phone"));
 
 const navigationHeader = document.querySelector(".navigation.header");
 
 const animationSpeed = 0.5;
 
-const responsiveDesignLapton = window.matchMedia('(min-width: 64em)');
+const responsiveDesignLaptop = window.matchMedia('(min-width: 64em)');
 
 
-const handledQueryResponsive = e => {
+const handleQueryResponsive = e => {
   if (e.matches) {
     return true;
   } else {
@@ -18,26 +18,26 @@ const handledQueryResponsive = e => {
   }
 };
 
-let isLapton = handledQueryResponsive(responsiveDesignLapton);
+let isLaptop = handleQueryResponsive(responsiveDesignLaptop);
 
-function machtMediaWidht() {
-  if (isLapton) {
-    navigationPhoneOpenbutton.hidden = true;
+function matchMediaWidth() {
+  if (isLaptop) {
+    navigationPhoneOpenButton.hidden = true;
     navigationHeader.hidden = false;
     navigation.hidden = true;
   } else {
-    navigationPhoneOpenbutton.hidden = false;
+    navigationPhoneOpenButton.hidden = false;
     navigationHeader.hidden = true;
   }
 }
-const updataSettingResponsive = () => {
-  isLapton = handledQueryResponsive(responsiveDesignLapton);
-  machtMediaWidht();
+const updateSettingResponsive = () => {
+  isLaptop = handleQueryResponsive(responsiveDesignLaptop);
+  matchMediaWidth();
 }
 
-responsiveDesignLapton.addEventListener("change", updataSettingResponsive);
+responsiveDesignLaptop.addEventListener("change", updateSettingResponsive);
 
-machtMediaWidht();
+matchMediaWidth();
 
 
 
@@ -71,7 +71,7 @@ function handleOpen() {
 }
 
 
-function navigatationCell() {
+function navigationCell() {
 
 
   navigationItems.forEach((item) => {
@@ -88,11 +88,11 @@ function navigatationCell() {
   });
 
 
-  navigationPhoneOpenbutton.addEventListener("click", handleOpen);
+  navigationPhoneOpenButton.addEventListener("click", handleOpen);
   closeButton.addEventListener("click", handleClose);
 
 
 }
 
 
-export { navigatationCell }
+export { navigationCell }

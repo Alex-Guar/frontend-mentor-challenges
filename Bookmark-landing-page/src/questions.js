@@ -5,7 +5,7 @@ const ReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let animationHiddenID;
 let animationOpenAnswerID;
 
-const handledQueryMotion = e => {
+const handleQueryMotion = e => {
   if (e.matches) {
     return true;
   } else {
@@ -13,13 +13,13 @@ const handledQueryMotion = e => {
   }
 };
 
-let isActivatedReduceMotion = handledQueryMotion(ReducedMotion);
+let isActivatedReducedMotion = handleQueryMotion(ReducedMotion);
 
-const updataSettingUserAnimation = () => {
-  isActivatedReduceMotion = handledQueryMotion(ReducedMotion);
+const updateSettingUserAnimation = () => {
+  isActivatedReducedMotion = handleQueryMotion(ReducedMotion);
 }
 
-ReducedMotion.addEventListener("change", updataSettingUserAnimation);
+ReducedMotion.addEventListener("change", updateSettingUserAnimation);
 
 function lerp(minValue, maxValue, t) {
   let position = minValue + (maxValue - minValue) * t;
@@ -28,13 +28,13 @@ function lerp(minValue, maxValue, t) {
 
 
 /**
-  * active the answer of questions with an move slide
-  * @param {number} timestamp - time of ending of previous frame.
-  * @param {number} startTimestamp - time when the first frame started.
-  * @param {number} duration - define the time when finis the animation
-  * @param {number} startPosition - value start.
-  * @param {number} endPosition - stage when the animation are going to finish.
-  * @param {Element} element - the element of DOM that have the answer.
+- Activates the answer of questions with a slide move.
+- @param {number} timestamp - time of the end of the previous frame.
+- @param {number} startTimestamp - time when the first frame started.
+- @param {number} duration - defines the time when the animation finishes.
+- @param {number} startPosition - start value.
+- @param {number} endPosition - state when the animation is going to finish.
+- @param {Element} element - the DOM element that has the answer.
   */
 function animateOpenAnswer(timestamp, startTimestamp, duration, endPosition, element, callbackUpdate) {
   element.style.overflow = "hidden";
@@ -78,13 +78,13 @@ function animateCloseAnswer(timestamp, startTimestamp, duration, startPosition, 
 }
 
 
-function updateIDHiddenAnswer(assigmente) {
-  animationHiddenID = assigmente;
+function updateIDHiddenAnswer(assignment) {
+  animationHiddenID = assignment;
 }
 
 
-function updateIDOpenAnswer(assigmente) {
-  animationOpenAnswerID = assigmente;
+function updateIDOpenAnswer(assignment) {
+  animationOpenAnswerID = assignment;
 }
 
 function componentQuestions() {
@@ -101,7 +101,7 @@ function componentQuestions() {
       if (question.open) {
 
         console.log("closing");
-        if (isActivatedReduceMotion) {
+        if (isActivatedReducedMotion) {
           questionIcon.style.backgroundColor = "hsl(231, 69%, 60%)";
           questionIcon.style.transform = "rotate(0deg)";
 
@@ -131,7 +131,7 @@ function componentQuestions() {
       } else {
         question.open = true;
 
-        if (isActivatedReduceMotion) {
+        if (isActivatedReducedMotion) {
 
           // animation icon
           questionIcon.style.backgroundColor = "#FA5959";
@@ -154,7 +154,7 @@ function componentQuestions() {
           });
 
         }
-        console.log("openning");
+        console.log("opening");
       }
 
       questionAnswer.hidden;

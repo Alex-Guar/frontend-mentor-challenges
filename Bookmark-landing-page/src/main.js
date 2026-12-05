@@ -2,7 +2,7 @@ import './style.scss'
 import * as carousel from './carousel.js';
 import * as questions from './questions.js';
 import * as cardExtension from './extension.js';
-import * as componentPhoneNavigation from './navigationMovile.js';
+import * as componentPhoneNavigation from './navigationMobile.js';
 
 const formELement = document.querySelector("form");
 const emailFied = document.getElementById("field-email");
@@ -58,4 +58,4 @@ function handleSubmitForm(event) {
 emailInput.addEventListener("input", handleInput);
 formELement.addEventListener("submit",handleSubmitForm);
 
-componentPhoneNavigation.navigatationCell();
+componentPhoneNavigation.navigationCell();
