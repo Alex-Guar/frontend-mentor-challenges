@@ -43,7 +43,7 @@ function animationCard() {
         { opacity: 1 }
       ],
       {
-        fill: "both",
+        fill: "forwards",
         rangeEnd: "entry",
         timeline: subject,
       }
