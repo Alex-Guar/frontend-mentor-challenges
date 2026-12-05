@@ -48,16 +48,11 @@ function animationCard() {
         timeline: subject,
       }
     );
-    animation.cancel();
 
+    animationPromisesCard.push(animation);
     if (isActivatedReduceMotion) {
       animation.cancel();
-      animationPromisesCard.push(animation);
-    } else {
-      animation.play();
-      animationPromisesCard.push(animation);
     }
-
   });
 }
 
