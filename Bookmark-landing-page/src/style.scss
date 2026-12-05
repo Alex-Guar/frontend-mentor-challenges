@@ -564,7 +564,6 @@ tr {
   @media (min-width: $breakpoint-pc) {
     position: absolute;
     grid-column-start: 3;
-    grid-row-start: 1;
     top: calc(var(--space-l) + var(--space-l));
   }
   }
