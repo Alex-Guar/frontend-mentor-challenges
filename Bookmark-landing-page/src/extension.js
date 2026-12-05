@@ -23,29 +23,30 @@ ReducedMotion.addEventListener("change", updataSettingUserAnimation);
 
 function componenteExtension() {
 
-  if (!isActivatedReduceMotion) {
+  if (isActivatedReduceMotion) {
 
-  cardExtension.forEach((card) => {
-    const subject = new ViewTimeline({
-      subject: card,
-      axis: "block",
+    cardExtension.forEach((card) => {
+      const subject = new ViewTimeline({
+        subject: card,
+        axis: "block",
+      });
+      card.animate(
+        [
+          { opacity: 0 },
+          { opacity: 1 }
+        ],
+        {
+          fill: "both",
+          rangeEnd: "entry",
+          timeline: subject,
+        }
+      );
     });
-    card.animate(
-      [
-        { opacity: 0 },
-        { opacity: 1 }
-      ],
-      {
-        fill: "both",
-        rangeEnd: "entry",
 
-        timeline: subject,
+  } else {
+    card.style.opacity = 1;
 
-      }
-    );
-  });
-
-}
+  }
 }
 
 export { componenteExtension }
