@@ -25,6 +25,10 @@ function componenteExtension() {
 
   if (isActivatedReduceMotion) {
 
+    card.style.opacity = 1;
+
+  } else {
+
     cardExtension.forEach((card) => {
       const subject = new ViewTimeline({
         subject: card,
@@ -42,10 +46,6 @@ function componenteExtension() {
         }
       );
     });
-
-  } else {
-    card.style.opacity = 1;
-
   }
 }
 
