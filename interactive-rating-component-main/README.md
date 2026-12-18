@@ -1,5 +1,4 @@
-
-# Frontend Mentor - Bookmark-landing-page 
+# Frontend Mentor - interactive-rating-component-main 
  Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
 ## Table of contents
@@ -16,8 +15,8 @@
 
 
 ## Overview
-
-### Screenshot
+This project is part of Frontend Mentor, and its main objective is to improve my understanding and implementation of web accessibility.
+## Screenshot
 
 ![](./public/screenshot.png)
 
@@ -25,8 +24,8 @@
 
 ### Links
 
-* Solution URL: [link](https://github.com/Alex-Guar/frontend-mentor-challenges/tree/main/Bookmark-landing-page/)
-* Live Site URL: [link](https://alex-guar.github.io/frontend-mentor-challenges/Bookmark-landing-page/)
+* Solution URL: [link](https://github.com/Alex-Guar/frontend-mentor-challenges/tree/main/interactive-rating-component-main/)
+* Live Site URL: [link](https://alex-guar.github.io/frontend-mentor-challenges/interactive-rating-component-main/)
 * HTML: [link](./index.html)
 * CSS: [link](./src/style.css)
 * JS: [link](./src/main.js)
@@ -47,22 +46,16 @@ The project is organised into different folders. The `src` folder contains the C
 ## Questions
 
 ### What are you most proud of, and what would you do differently next time?
-In this project, I was able to work with different aspects of web design. Firstly, I used JavaScript, the Web Animations API, and `requestAnimationFrame()` to achieve the animations I wanted.
+I was able to work with Tailwind CSS. I think this tool is very interesting because it allows developers to build a web page without having to write a separate CSS file. I also like its documentation.
 
-I would like to improve the way I write and organise my code. This is one of my next goals.
+However, I don't like seeing HTML files with so many class names. I agree with using class names and naming conventions because I think they help me keep my code organised.
 
 ### What challenges did you encounter, and how did you overcome them?
-I encountered several challenges. Firstly, I had problems controlling my animations with `requestAnimationFrame()`. For instance, I wanted to determine the scroll position when someone clicked on a navigation link. However, after consulting the documentation, I was able to solve this problem.
-
-I also had difficulties creating the shape behind the images in the hero section. In my initial design, I wanted to use SVG, but it didn't work as I expected. So, I decided to use a `::before` pseudo-element instead.
+I encountered some challenges while working with Tailwind CSS, but I was able to find the information I needed in its documentation.
 
 ### What specific areas of your project would you like help with?
-After reading some of the feedback on my previous project, I started thinking about how to organise my JavaScript code. I decided to separate the animations into different files.
+I would like to receive feedback on the accessibility of my project because I want to improve this aspect of my work.
 
-What do you think about this approach? Does it make sense to organise the animations this way?
-
-
-
-* Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/Alex-Guar)
+* Frontend Mentor - [@Alex-Guar](https://www.frontendmentor.io/profile/Alex-Guar)
 
 
