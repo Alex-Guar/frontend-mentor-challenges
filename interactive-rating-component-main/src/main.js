@@ -1,6 +1,14 @@
 import './style.css'
 const form = document.querySelector(".card-form")
 const confirmationMessage = document.querySelector(".card-confirmation");
+const rankingsValues = Array.from(document.getElementsByClassName("sr-only"));
+const rankingValueDisplayElement = document.getElementById("rankingSelectionValue");
+
+rankingsValues.forEach((ranking) => {
+  ranking.addEventListener("click", () => {
+    rankingValueDisplayElement.textContent = ranking.value;
+  })
+});
 
 
 function addAnimatationInputConfirmationMessage() {
@@ -22,17 +30,17 @@ function removeAnimationOutsideConfirmationMessage() {
 function hideConfirmationMessage() {
   removeAnimatationInputConfirmationMessage();
   addAnimationOutsideConfirmationMessage();
-  window.setTimeout(()=>{
-  confirmationMessage.hidden = true;
-  removeAnimationOutsideConfirmationMessage();
-  },1000)
+  window.setTimeout(() => {
+    confirmationMessage.hidden = true;
+    removeAnimationOutsideConfirmationMessage();
+  }, 1000)
 }
 
 function restForm() {
   hideConfirmationMessage();
-  window.setTimeout(()=>{
+  window.setTimeout(() => {
     showForm();
-  },1000)
+  }, 1000)
 }
 
 function showConfirmationMessage() {
@@ -54,7 +62,7 @@ function hanledSubmit(event) {
   hideForm();
   showConfirmationMessage();
   addAnimatationInputConfirmationMessage();
-  window.setTimeout(restForm,2000);
-}
+  window.setTimeout(restForm, 2000);
 
-form.addEventListener("submit",hanledSubmit);
+}
+form.addEventListener("submit", hanledSubmit);

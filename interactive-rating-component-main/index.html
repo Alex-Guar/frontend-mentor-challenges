@@ -19,7 +19,7 @@ bg-background-principal
 
       <form class="card-form flex flex-col rounded-3xl gap-4 m-3 p-5
         bg-(image:--color-card)   motion-safe:animate-input sm:max-w-sm">
-        <img class="bg-[#262e38] w-10 p-3 rounded-full" src="./src/assets/icon-star.svg" class="start" />
+        <img class="bg-[#262e38] w-10 p-3 rounded-full" src="./src/assets/icon-star.svg" class="start" alt="start" />
         <h1 class="text-2xl font-medium">How did we do?</h1>
         <p class="text-xs/5 text-gray-500 font-bold ">Please let us know how we did with your support
           request. All feedback is appreciated to help us improve
@@ -37,7 +37,7 @@ bg-background-principal
                 data-focus:has-checked:ring-2  
               ">
               1
-              <input type="radio" name="evaluation" value="1" class="sr-only">
+              <input type="radio" name="evaluation" value="1" class="sr-only" required>
             </label>
           </li>
           <li>
@@ -51,7 +51,7 @@ bg-background-principal
                 data-focus:ring-indigo-600 data-focus:ring-offset-2 
                 data-focus:has-checked:ring-2  
               ">
-              <input type="radio" name="evaluation" value="1" class="sr-only">
+              <input type="radio" name="evaluation" value="2" class="sr-only">
               <span>2</span>
             </label>
           </li>
@@ -67,7 +67,7 @@ bg-background-principal
                 data-focus:has-checked:ring-2  
               ">
               3
-              <input type="radio" name="evaluation" value="1" class="sr-only">
+              <input type="radio" name="evaluation" value="3" class="sr-only">
             </label>
           </li>
           <li>
@@ -82,7 +82,7 @@ bg-background-principal
                 data-focus:has-checked:ring-2  
               ">
               4
-              <input type="radio" name="evaluation" value="1" class="sr-only">
+              <input type="radio" name="evaluation" value="4" class="sr-only">
             </label>
           </li>
           <li>
@@ -97,7 +97,7 @@ bg-background-principal
                 data-focus:has-checked:ring-2  
               ">
               5
-              <input type="radio" name="evaluation" value="1" class="sr-only">
+              <input type="radio" name="evaluation" value="5" class="sr-only">
             </label>
           </li>
         </ul>
@@ -108,12 +108,11 @@ bg-background-principal
         bg-(image:--color-card) sm:max-w-sm" hidden>
         <img class="w-32" src="./src/assets/illustration-thank-you.svg" alt="Card and cellphone">
         <span class="bg-options p-2 rounded-full 
-            text-orange-500 text-sm font-light">You selected <span id="selection">4</span> out of 5</span>
+            text-orange-500 text-sm font-light">You selected <span id="rankingSelectionValue">4</span> out of 5</span>
         <h2 class="text-2xl  font-semibold">Thank you!</h2>
-        <p class="text-center text-sm font-normal text-gray-500">We appreciate you taking the time to give a
-          rating.
-          If
-          you ever need more support, don't hesitate to get in touch!
+        <p class="text-center text-sm font-normal text-gray-500">
+            We appreciate you taking the time to give a rating.
+            If you ever need more support, don't hesitate to get in touch!
         </p>
       </div>
     </div>
